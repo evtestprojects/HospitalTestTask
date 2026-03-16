@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Hospital.Seeder": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

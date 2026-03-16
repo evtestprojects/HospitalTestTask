@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "Hospital API",
+    "_postman_id": "c1a3e8c1-7b2d-4f8e-9f7d-123456789abc",
+    "description": "CRUD + FHIR-date search for Patient entity",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "patientId", "value": "" },
+    { "key": "nameId", "value": "d8ff176f-bd0a-4b8e-b329-871952e32e1f" }
+  ],
+  "item": [
+    {
+      "name": "Create Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": {\n    \"id\": \"{{nameId}}\",\n    \"use\": \"official\",\n    \"family\": \"Иванов\",\n    \"given\": [\"Иван\", \"Иванович\"]\n  },\n  \"gender\": \"male\",\n  \"birthDate\": \"2024-01-13T18:25:43\",\n  \"active\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients"]
+        }
+      }
+    },
+    {
+      "name": "Get Patient by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/{{patientId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "{{patientId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Patient",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": {\n    \"id\": \"{{nameId}}\",\n    \"use\": \"official\",\n    \"family\": \"Петров\",\n    \"given\": [\"Пётр\", \"Петрович\"]\n  },\n  \"gender\": \"male\",\n  \"birthDate\": \"2024-01-14T10:00:00\",\n  \"active\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/{{patientId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "{{patientId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Patient",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/{{patientId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "{{patientId}}"]
+        }
+      }
+    },
+    {
+      "name": "Search - eq (equal)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/search?birthDate=eq2024-01-13",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "search"],
+          "query": [
+            { "key": "birthDate", "value": "eq2024-01-13" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search - ne (not equal)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/search?birthDate=ne2024-01-13",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "search"],
+          "query": [
+            { "key": "birthDate", "value": "ne2024-01-13" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search - gt (greater than)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/search?birthDate=gt2024-01-01",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "search"],
+          "query": [
+            { "key": "birthDate", "value": "gt2024-01-01" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search - lt (less than)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/search?birthDate=lt2024-01-20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "search"],
+          "query": [
+            { "key": "birthDate", "value": "lt2024-01-20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search - ge + lt (range)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/patients/search?birthDate=ge2024-01-01&birthDate=lt2024-02-01",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "patients", "search"],
+          "query": [
+            { "key": "birthDate", "value": "ge2024-01-01" },
+            { "key": "birthDate", "value": "lt2024-02-01" }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: hospital_sql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=***MyDockerSqlPassword***
+    ports:
+      - "1500:1433"
+    volumes:
+      - hospital_sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P ***MyDockerSqlPassword*** -Q 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Hospital.Api/Dockerfile
+    container_name: hospital_api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    ports:
+      - "5000:80"
+
+  seeder:
+    build:
+      context: .
+      dockerfile: Hospital.Seeder/Dockerfile
+    container_name: hospital_seeder
+    depends_on:
+      - api
+    environment:
+      - API_BASE_URL=http://api
+
+volumes:
+  hospital_sql_data:
